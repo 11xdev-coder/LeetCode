@@ -1,24 +1,30 @@
 def threeSum(nums: list[int]) -> list[list[int]]:
+    N = len(nums)
+    ans = []
     nums.sort()
+    for x in range(N-2):
+        if nums[x] > 0:
+            break
 
-    ans = set()
-    for i in range(len(nums)):
-        low, high = i+1, len(nums) - 1
-        while low < high:
-            s = nums[low] + nums[high] + nums[i]
-            if s == 0:
-                ans.add((nums[low], nums[high], nums[i]))
-                low += 1
-                high -= 1
-            elif s < 0:
-                low += 1
+        if x > 0 and nums[x] == nums[x-1]:
+            continue
+
+        y, z = x+1, N-1
+        while y < z:
+            total = nums[x] + nums[y] + nums[z]
+            if total == 0:
+                ans.append([nums[x], nums[y], nums[z]])
+                y += 1
+                z -= 1
+                while y < z and nums[y] == nums[y-1]:
+                    y += 1
+            elif total < 0:
+                y += 1
             else:
-                high -= 1
+                z -= 1
 
-    return list(ans)
+    return ans
 
 nums = list(map(int, input().split())) 
 print(threeSum(nums))
 
-
-            
